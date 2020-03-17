@@ -544,22 +544,6 @@ public class MainActivity extends AppCompatActivity {
 */
         final String gender = null;
         final TabLayout genderTab = (TabLayout) findViewById(R.id.genderTab);
-         genderTab.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-             @Override
-             public void onTabSelected(TabLayout.Tab tab) {
-
-
-             @Override
-             public void onTabUnselected(TabLayout.Tab tab) {
-
-             }
-
-             @Override
-             public void onTabReselected(TabLayout.Tab tab) {
-
-             }
-         });
-
 
        // Spinner genderInput = (Spinner)findViewById(R.id.patient_gender);
        // String gender = genderInput.getItemAtPosition(genderInput.getSelectedItemPosition()).toString();
