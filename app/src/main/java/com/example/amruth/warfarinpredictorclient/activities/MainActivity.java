@@ -80,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
     public static long oldINRValue=0;
     public static long newINRValue=0;
     public static long oldDosage=0;
+    private int position = 0;
 
 
 
@@ -90,6 +91,25 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate( Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        TabLayout mTabLayout = (TabLayout)findViewById(R.id.genderTab);
+
+        mTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                position = tab.getPosition();
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
 
         flag=0;
 
@@ -542,8 +562,12 @@ public class MainActivity extends AppCompatActivity {
         else{
             oldDosage = (long)Float.parseFloat(oldDosageInput.getText().toString());}
 */
-        final String gender = null;
-        final TabLayout genderTab = (TabLayout) findViewById(R.id.genderTab);
+        String gender = null;
+        if(position == 0){
+            gender = "Male";
+        }else{
+            gender = "Female";
+        }
 
        // Spinner genderInput = (Spinner)findViewById(R.id.patient_gender);
        // String gender = genderInput.getItemAtPosition(genderInput.getSelectedItemPosition()).toString();
