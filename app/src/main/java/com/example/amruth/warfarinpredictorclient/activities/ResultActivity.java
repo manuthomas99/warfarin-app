@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
@@ -14,6 +16,8 @@ import com.applandeo.materialcalendarview.CalendarView;
 import com.applandeo.materialcalendarview.EventDay;
 import com.applandeo.materialcalendarview.exceptions.OutOfDateRangeException;
 import com.applandeo.materialcalendarview.listeners.OnDayClickListener;
+import com.example.amruth.warfarinpredictorclient.PredAdapter;
+import com.example.amruth.warfarinpredictorclient.PredictionList;
 import com.example.amruth.warfarinpredictorclient.R;
 
 import java.util.ArrayList;
@@ -29,8 +33,35 @@ public class ResultActivity extends AppCompatActivity {
     private static final Integer SEQUENCE_LENGTH = 7;
     private static String logAppender = "WarfarinPredictorClient";
 
+    RecyclerView recyclerView;
+    PredAdapter adapter;
+    List<PredictionList> predictionList;
+
+    private void setPredictionList(){
+        List<Date> dates = new ArrayList(dailyDosageList.keySet());
+        List<Integer> values = new ArrayList<>(dailyDosageList.values());
+        Calendar cal = Calendar.getInstance();
+        for(int i=0;i<dates.size();i++){
+            cal.setTime(dates.get(i));
+            predictionList.add(
+                    new PredictionList(
+                            Integer.toString(cal.get(Calendar.DAY_OF_WEEK)),
+                            Integer.toString(cal.get(Calendar.DAY_OF_MONTH))+"/"+Integer.toString(cal.get(Calendar.MONTH)),
+                            values.get(i)
+                    )
+            );
+        }
+    Log.i("Predictions added",predictionList.toString());
+
+    }
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        predictionList = new ArrayList<PredictionList>();
+
+
         Log.i(logAppender,"ResultActivity created");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_result);
@@ -41,17 +72,20 @@ public class ResultActivity extends AppCompatActivity {
         // The predicted dosage values for all 30 days
         setDailyDosageList(predictedDosage);
 
-        CalendarView calendarView = (CalendarView) findViewById(R.id.calendarView);
-        setCurrentDate(calendarView);
+        setPredictionList();
 
-        calendarView.setOnDayClickListener(new OnDayClickListener() {
-            @Override
-            public void onDayClick(EventDay eventDay) {
-                displayDosage(eventDay);
-            }
-        });
+        PredAdapter adapter = new PredAdapter(this,predictionList);
+
+        recyclerView = (RecyclerView) findViewById(R.id.resultList);
+        //recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        recyclerView.setAdapter(adapter);
+
+
 
         displayDosage(getCurrentDate());
+
     }
 
     // Getting the predicted dosage value passed from the main activity
