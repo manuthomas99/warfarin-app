@@ -24,9 +24,8 @@ public class PredAdapter extends RecyclerView.Adapter<PredAdapter.predViewholder
     @Override
     public predViewholder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.list_layout,null);
-        predViewholder holder = new predViewholder(view);
-        return holder;
+        View view = inflater.inflate(R.layout.list_layout,viewGroup,false);
+        return new predViewholder(view);
     }
 
     @Override

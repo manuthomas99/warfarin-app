@@ -16,6 +16,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -81,6 +82,7 @@ public class MainActivity extends AppCompatActivity {
     public static long newINRValue=0;
     public static long oldDosage=0;
     private int position = 0;
+    private RelativeLayout loadMain;
 
 
 
@@ -91,6 +93,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate( Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        loadMain = (RelativeLayout)findViewById(R.id.loadMainId);
+        loadMain.setVisibility(View.GONE);
 
         TabLayout mTabLayout = (TabLayout)findViewById(R.id.genderTab);
 
@@ -202,20 +207,14 @@ public class MainActivity extends AppCompatActivity {
 
     public void predictDosage(View view) {
 
+        loadMain.setVisibility(View.VISIBLE);
+
         boolean netcheck=isNetworkConnected();
         Log.i(getLogAppender(),"Net has been checked");
         if(!netcheck){
+            loadMain.setVisibility(View.GONE);
             Log.i(getLogAppender(),"No internet");
-            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-            builder.setMessage("Net Connection Is Not Present");
-            builder.setPositiveButton("Refresh", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int id) {
-                    Intent intent = new Intent(getBaseContext(),MainActivity.class);
-                    startActivity(intent);
-                }
-            });
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            Toast.makeText(this, "No Internet", Toast.LENGTH_LONG).show();
             Log.i(getLogAppender(),"Dialog created n shown");
         }
         else {
@@ -227,6 +226,7 @@ public class MainActivity extends AppCompatActivity {
                 JsonObjectRequest dosagePredictionRequest = makeDosagePredictionRequest(patient);
                 RequestQueueSingleton.getInstance(this).addToRequestQueue(dosagePredictionRequest);
             } catch (JSONException e) {
+                loadMain.setVisibility(View.GONE);
                 Log.i(logAppender, "Error parsing Input");
                 e.printStackTrace();
             }
@@ -276,6 +276,7 @@ public class MainActivity extends AppCompatActivity {
             }, new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
+                    loadMain.setVisibility(View.GONE);
                     Log.d(logAppender,"Prediction Error");
                     error.printStackTrace();
                     displayPredictionError(error);

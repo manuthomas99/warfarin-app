@@ -15,6 +15,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import com.android.volley.AuthFailureError;
@@ -44,6 +45,8 @@ public class LoginActivity extends AppCompatActivity {
     int clickCount=0;
     Button btn;
 
+    private RelativeLayout loadLay;
+
     ConstraintLayout constraintLayout;
 
     @Override
@@ -51,50 +54,31 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        loadLay = (RelativeLayout)findViewById(R.id.loadViewId);
+
+        loadLay.setVisibility(View.GONE);
+
         boolean netcheck=isNetworkConnected();
         Log.i(lOGAPPENDER,"Net has been checked");
         if(!netcheck){
             Log.i(lOGAPPENDER,"No internet");
-            AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this);
-            builder.setMessage("Net Connection Is Not Present");
-            builder.setPositiveButton("Refresh", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int id) {
-                    Intent intent = new Intent(getBaseContext(),LoginActivity.class);
-                    startActivity(intent);
-                }
-            });
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            Toast.makeText(this, "No Internet", Toast.LENGTH_LONG).show();
             Log.i(lOGAPPENDER,"Dialog created n shown");
         }
     }
 
     public void requestLogin(View view) {
 
+        loadLay.setVisibility(View.VISIBLE);
         boolean netcheck=isNetworkConnected();
         Log.i(lOGAPPENDER,"Net has been checked");
         if(!netcheck){
+            loadLay.setVisibility(View.GONE);
             Log.i(lOGAPPENDER,"No internet");
-            AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this);
-            builder.setMessage("Net Connection Is Not Present");
-            builder.setPositiveButton("Refresh", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int id) {
-                    Intent intent = new Intent(getBaseContext(),LoginActivity.class);
-                    startActivity(intent);
-                }
-            });
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            Toast.makeText(this, "No Internet", Toast.LENGTH_LONG).show();
             Log.i(lOGAPPENDER,"Dialog created n shown");
         }
-
         else{
-
-        clickCount++;
-        if (clickCount==1){
-            btn= (Button) findViewById(R.id.loginButton);
-            btn.setVisibility(View.GONE);
-        }
         if (flag==0){
 
         final ImmutableMap<String,String> loginCredentials = getLoginCredentials();
@@ -115,7 +99,6 @@ public class LoginActivity extends AppCompatActivity {
                 Intent intent = new Intent(getBaseContext(),MainActivity.class);
 
                 intent.putExtra("user",getUserNameFromUI());
-
                 startActivity(intent);
             }
         }, new Response.ErrorListener() {
@@ -124,14 +107,14 @@ public class LoginActivity extends AppCompatActivity {
                 error.printStackTrace();
                 Log.d(lOGAPPENDER,"Error logging in");
                 displayInvalidLoginError(error);
-                btn= (Button) findViewById(R.id.loginButton);
-                btn.setVisibility(View.GONE);
+                loadLay.setVisibility(View.GONE);
             }
         })
         {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> params = new HashMap<String, String>();
+
                 params.put("Content-Type","application/x-www-form-urlencoded");
                 return params;
             }

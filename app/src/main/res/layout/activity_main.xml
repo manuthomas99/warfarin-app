@@ -1,162 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activities.MainActivity">
 
-    <TextView
-        android:id="@+id/curDateText"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_marginTop="37dp"
-        android:background="@drawable/rouned_textview"
-        android:gravity="center_horizontal|center_vertical"
-        android:text="ENTER DETAILS"
-        android:textAlignment="center"
-        android:textAllCaps="false"
-        android:textColor="@android:color/white"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/patient_age"
-        android:layout_width="356dp"
-        android:layout_height="64dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="19dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="21dp"
-        android:background="@drawable/rounded_edittext"
-        android:ems="10"
-        android:hint="@string/age_autofill"
-        android:inputType="number"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/patient_procedure"
-        app:layout_constraintDimensionRatio="w,5:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.564"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/genderTab" />
-
-    <Spinner
-        android:id="@+id/patient_procedure"
-        android:layout_width="356dp"
-        android:layout_height="64dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="21dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/rounded_edittext"
-        android:entries="@array/procedure_list"
-        android:spinnerMode="dialog"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.478"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/patient_age" />
-
     <LinearLayout
-        android:id="@+id/linearLayout"
-        android:layout_width="356dp"
-        android:layout_height="64dp"
-        android:layout_marginTop="24dp"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/patient_procedure">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/curDateText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:paddingBottom="18dp"
+            android:layout_marginTop="37dp"
+            android:background="@drawable/rouned_textview"
+            android:gravity="center_horizontal|center_vertical"
+            android:text="ENTER DETAILS"
+            android:textAlignment="center"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="22sp" />
+        <android.support.design.widget.TabLayout
+            android:id="@+id/genderTab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp">
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/male"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/male_selector"
+                android:text="Male" />
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/female"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/female_selector"
+                android:text="Female" />
+
+        </android.support.design.widget.TabLayout>
 
         <EditText
-            android:id="@+id/patient_oldINR"
-            android:layout_width="178dp"
-            android:layout_height="match_parent"
+            android:id="@+id/patient_age"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/rounded_edittext"
             android:ems="10"
-            android:hint="@string/oldINR_autofill"
-            android:inputType="numberDecimal" />
+            android:hint="@string/age_autofill"
+            android:inputType="number"
+            android:textSize="24sp" />
+
+        <Spinner
+            android:id="@+id/patient_procedure"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="14dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:background="@drawable/rounded_edittext"
+            android:entries="@array/procedure_list"
+            android:spinnerMode="dialog"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.478"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/patient_age" />
+
+        <LinearLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="wrap_content"
+            android:layout_gravity="center"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/patient_procedure">
+
+            <EditText
+                android:id="@+id/patient_oldINR"
+                android:layout_width="178dp"
+                android:textAlignment="center"
+                android:layout_height="match_parent"
+                android:ems="10"
+                android:hint="@string/oldINR_autofill"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/patient_newINR"
+                android:layout_width="178dp"
+                android:layout_height="match_parent"
+                android:ems="10"
+                android:hint="@string/newINR_autofill"
+                android:textAlignment="center"
+                android:inputType="numberDecimal" />
+        </LinearLayout>
 
         <EditText
-            android:id="@+id/patient_newINR"
-            android:layout_width="178dp"
-            android:layout_height="match_parent"
+            android:id="@+id/patient_previous_dosage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:layout_marginTop="20dp"
             android:ems="10"
-            android:hint="@string/newINR_autofill"
+            android:textAlignment="center"
+            android:hint="@string/oldDosage_autofill"
+            android:layout_gravity="center"
             android:inputType="numberDecimal" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <Button
+            android:id="@+id/submit"
+            style="@style/Widget.AppCompat.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="80dp"
+            android:paddingEnd="80dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/rounded_corners"
+            android:fadeScrollbars="false"
+            android:onClick="predictDosage"
+            android:text="Predict"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"/>
+
+        <Button
+            android:id="@+id/logout_main"
+            android:paddingStart="80dp"
+            android:paddingEnd="80dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:layout_gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/rounded_corners"
+            android:fadeScrollbars="false"
+            android:onClick="logout_main"
+            android:text="LOGOUT"
+            android:textColor="@android:color/white"
+            android:textSize="24sp"/>
     </LinearLayout>
+    <RelativeLayout
+        android:id="@+id/loadMainId"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="10dp"
+        android:background="@color/loading"
+        android:alpha="0.99">
 
-    <EditText
-        android:id="@+id/patient_previous_dosage"
-        android:layout_width="178dp"
-        android:layout_height="64dp"
-        android:layout_marginStart="205dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="28dp"
-        android:ems="10"
-        android:hint="@string/oldDosage_autofill"
-        android:inputType="numberDecimal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
-
-    <Button
-        android:id="@+id/submit"
-        style="@style/Widget.AppCompat.Button"
-        android:layout_width="356dp"
-        android:layout_height="64dp"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/rounded_corners"
-        android:fadeScrollbars="false"
-        android:onClick="predictDosage"
-        android:text="Predict"
-        android:textColor="@android:color/white"
-        android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/patient_previous_dosage" />
-
-    <Button
-        android:id="@+id/logout_main"
-        android:layout_width="356dp"
-        android:layout_height="64dp"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/rounded_corners"
-        android:fadeScrollbars="false"
-        android:onClick="logout_main"
-        android:text="LOGOUT"
-        android:textColor="@android:color/white"
-        android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/submit" />
-
-    <android.support.design.widget.TabLayout
-        android:id="@+id/genderTab"
-        android:layout_width="356dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/curDateText">
-
-        <android.support.design.widget.TabItem
-            android:id="@+id/male"
+        <ProgressBar
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:icon="@drawable/male_selector"
-            android:text="Male" />
-
-        <android.support.design.widget.TabItem
-            android:id="@+id/female"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:icon="@drawable/female_selector"
-            android:text="Female" />
-
-    </android.support.design.widget.TabLayout>
-
-
-</android.support.constraint.ConstraintLayout>
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</RelativeLayout>
