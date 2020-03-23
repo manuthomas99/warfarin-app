@@ -174,7 +174,7 @@ public class ResultActivity extends AppCompatActivity {
 
             predictionList.add(
                     new PredictionList(
-                            DateFormat.format("EEEE", cal.getTime())+"",
+                            DateFormat.format("E", cal.getTime())+"",
                             DateFormat.format("dd/MM",cal.getTime())+"",
                             getPredictedDosageSequence(getPredictedDosageFromIntent(), 7).get(i)
                     )
