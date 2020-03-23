@@ -7,7 +7,7 @@
     tools:context=".activities.MainActivity">
 
     <TextView
-        android:id="@+id/titleText"
+        android:id="@+id/curDateText"
         android:layout_width="0dp"
         android:layout_height="64dp"
         android:layout_marginTop="37dp"
@@ -140,7 +140,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleText">
+        app:layout_constraintTop_toBottomOf="@+id/curDateText">
 
         <android.support.design.widget.TabItem
             android:id="@+id/male"

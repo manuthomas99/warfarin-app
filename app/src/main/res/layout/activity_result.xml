@@ -7,18 +7,6 @@
     tools:context=".activities.ResultActivity">
 
 
-    <TextView
-        android:id="@+id/predictedDosage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="60dp"
-        android:text="TextView"
-        android:textAlignment="center"
-        android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/logout"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
     <Button
         android:id="@+id/logout"
         android:layout_width="wrap_content"
@@ -33,13 +21,39 @@
 
     <android.support.v7.widget.RecyclerView
         android:id="@+id/resultList"
-        android:layout_width="409dp"
-        android:layout_height="581dp"
-        android:layout_marginTop="1dp"
-        android:layout_marginBottom="9dp"
-        app:layout_constraintBottom_toTopOf="@+id/predictedDosage"
+        android:layout_width="410dp"
+        android:layout_height="473dp"
+        android:layout_marginBottom="19dp"
+        app:layout_constraintBottom_toTopOf="@+id/logout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:text="Warfarin Dosage for next week is"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/resultList"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/curDateText"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="37dp"
+        android:layout_marginBottom="41dp"
+        android:background="@drawable/rouned_textview"
+        android:gravity="center_horizontal|center_vertical"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="22sp"
+        app:layout_constraintBottom_toTopOf="@+id/textView"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

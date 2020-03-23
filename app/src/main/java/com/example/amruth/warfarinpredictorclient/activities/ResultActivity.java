@@ -37,24 +37,6 @@ public class ResultActivity extends AppCompatActivity {
     PredAdapter adapter;
     List<PredictionList> predictionList;
 
-    private void setPredictionList(){
-        List<Date> dates = new ArrayList(dailyDosageList.keySet());
-        List<Integer> values = new ArrayList<>(dailyDosageList.values());
-        Calendar cal = Calendar.getInstance();
-        for(int i=0;i<dates.size();i++){
-            cal.setTime(dates.get(i));
-            predictionList.add(
-                    new PredictionList(
-                            Integer.toString(cal.get(Calendar.DAY_OF_WEEK)),
-                            Integer.toString(cal.get(Calendar.DAY_OF_MONTH))+"/"+Integer.toString(cal.get(Calendar.MONTH)),
-                            values.get(i)
-                    )
-            );
-        }
-    Log.i("Predictions added",predictionList.toString());
-
-    }
-
 
 
     @Override
@@ -71,8 +53,6 @@ public class ResultActivity extends AppCompatActivity {
 
         // The predicted dosage values for all 30 days
         setDailyDosageList(predictedDosage);
-
-        setPredictionList();
 
         PredAdapter adapter = new PredAdapter(this,predictionList);
 
@@ -179,13 +159,26 @@ public class ResultActivity extends AppCompatActivity {
         String predictedDosageText = "unavailable";
         Map<String,Integer> sevenDayDosagePrediction = new HashMap<String, Integer>();
         Calendar cal = getCurrentCalender();
+
+        TextView curDateText = findViewById(R.id.curDateText);
+        curDateText.setText(DateFormat.format("dd",cal.getTime())+"th " + DateFormat.format("MMMM",cal.getTime())+" "+ DateFormat.format("yyyy",cal.getTime())+"");
+
      //   for(int counter = 0;counter<7;counter++){
      //       sevenDayDosagePrediction.put(cal.getTime(),dailyDosageList.get(counter));
      //       cal.add(Calendar.DATE,1);
      //   }
         // Integer dosage = dailyDosageList.
         for (int i=0;i<7;i++){
-           sevenDayDosagePrediction.put(DateFormat.format("EEEE", cal.getTime())+"",getPredictedDosageSequence(getPredictedDosageFromIntent(), 7).get(i));
+           //sevenDayDosagePrediction.put(DateFormat.format("EEEE", cal.getTime())+"",getPredictedDosageSequence(getPredictedDosageFromIntent(), 7).get(i));
+
+
+            predictionList.add(
+                    new PredictionList(
+                            DateFormat.format("EEEE", cal.getTime())+"",
+                            DateFormat.format("dd/MM",cal.getTime())+"",
+                            getPredictedDosageSequence(getPredictedDosageFromIntent(), 7).get(i)
+                    )
+            );
             cal.add(Calendar.DATE,1);
 
         }
@@ -202,15 +195,15 @@ public class ResultActivity extends AppCompatActivity {
         Collection<Integer> a =sevenDayDosagePrediction.values();
         */
 
-        String pred=sevenDayDosagePrediction.toString();
+       // String pred=sevenDayDosagePrediction.toString();
 
         // get(date);
       //  if (dosage != null) {
       //      predictedDosageText = dosage.toString();
       //      Log.i(logAppender,"Predicted dosage is : " + predictedDosageText);
       //  }
-        TextView predictedDosageView = (TextView)findViewById(R.id.predictedDosage);
-        predictedDosageView.setText("Warfarin dosage for next week is " + pred);
+      //  TextView predictedDosageView = (TextView)findViewById(R.id.predictedDosage);
+      //  predictedDosageView.setText("Warfarin dosage for next week is " + pred);
        // predictedDosageView.setText("Warfarin dosage is " + predictedDosageText);
 
     }
