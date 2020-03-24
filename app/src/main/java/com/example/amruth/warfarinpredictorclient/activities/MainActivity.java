@@ -148,16 +148,7 @@ public class MainActivity extends AppCompatActivity {
         boolean netcheck=isNetworkConnected();
         if(!netcheck){
             Log.i(getLogAppender(),"No internet");
-            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-            builder.setMessage("Net Connection Is Not Present");
-            builder.setPositiveButton("Refresh", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface dialog, int id) {
-                    Intent intent = new Intent(getBaseContext(),MainActivity.class);
-                    startActivity(intent);
-                }
-            });
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            Toast.makeText(this, "No Internet", Toast.LENGTH_LONG).show();
             Log.i(getLogAppender(),"Dialog created n shown");
         }
         else{
@@ -207,8 +198,6 @@ public class MainActivity extends AppCompatActivity {
 
     public void predictDosage(View view) {
 
-        loadMain.setVisibility(View.VISIBLE);
-
         boolean netcheck=isNetworkConnected();
         Log.i(getLogAppender(),"Net has been checked");
         if(!netcheck){
@@ -223,8 +212,11 @@ public class MainActivity extends AppCompatActivity {
             Log.i(getLogAppender(), "Prediction request initialized");
             try {
                 Patient patient = getPatient();
-                JsonObjectRequest dosagePredictionRequest = makeDosagePredictionRequest(patient);
-                RequestQueueSingleton.getInstance(this).addToRequestQueue(dosagePredictionRequest);
+                if (flag==0) {
+                    loadMain.setVisibility(View.VISIBLE);
+                    JsonObjectRequest dosagePredictionRequest = makeDosagePredictionRequest(patient);
+                    RequestQueueSingleton.getInstance(this).addToRequestQueue(dosagePredictionRequest);
+                }
             } catch (JSONException e) {
                 loadMain.setVisibility(View.GONE);
                 Log.i(logAppender, "Error parsing Input");
@@ -370,6 +362,8 @@ public class MainActivity extends AppCompatActivity {
         Toast oldinrToast = Toast.makeText(this,"Please enter old INR value",Toast.LENGTH_LONG );
         Toast newinrToast = Toast.makeText(this,"Please enter new INR value",Toast.LENGTH_LONG );
         Toast olddosageToast = Toast.makeText(this,"Please enter old Dosage value",Toast.LENGTH_LONG );
+
+        flag = 0;
 
 
 
