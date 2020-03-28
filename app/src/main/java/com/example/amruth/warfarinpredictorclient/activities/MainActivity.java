@@ -196,6 +196,36 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+    public void askConfirmation(final View view){
+
+        PatientMedicalData patientMedicalData = getPatientDataFromUI();
+        int age = patientMedicalData.getAge();
+        long oldINR = patientMedicalData.getOldINRValue();
+        long newINR = patientMedicalData.getNewINRValue();
+        long oldDose = patientMedicalData.getOldDose();
+        String gender = patientMedicalData.getGender();
+
+
+        new AlertDialog.Builder(this)
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setTitle("Confirm Values")
+                .setMessage(    "Patient age : "+age + "\n"+
+                                "Gender : " + gender + "\n"+
+                                "Old INR : " + oldINR + "\n"+
+                                "New INR : " + newINR + "\n"+
+                                "Old Dosage : " + oldDose)
+                .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        predictDosage(view);
+                    }
+                })
+                .setNegativeButton("Change",null)
+                .show();
+
+    }
+
+
     public void predictDosage(View view) {
 
         boolean netcheck=isNetworkConnected();
