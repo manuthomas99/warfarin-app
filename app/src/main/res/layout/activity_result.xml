@@ -3,9 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".activities.ResultActivity"
-    android:orientation="vertical">
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    tools:context=".activities.ResultActivity">
 
     <TextView
         android:id="@+id/curDateText"
@@ -16,12 +16,12 @@
         android:layout_marginBottom="41dp"
         android:background="@drawable/rouned_textview"
         android:gravity="center_horizontal|center_vertical"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
         android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="@android:color/white"
         android:textSize="22sp"
-        android:paddingTop="20dp"
-        android:paddingBottom="20dp"
         app:layout_constraintBottom_toTopOf="@+id/textView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -33,10 +33,10 @@
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Warfarin Dosage for next week is"
-        android:textSize="24sp"
-        android:textColor="#A7333F"
         android:layout_gravity="center_horizontal"
+        android:text="Warfarin Dosage for next week is"
+        android:textColor="#A7333F"
+        android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/resultList"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.495"
@@ -45,8 +45,26 @@
     <android.support.v7.widget.RecyclerView
         android:id="@+id/resultList"
         android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:layout_gravity="center"
+        android:padding="10dp" />
+
+    <Button
+        android:id="@+id/logout_result"
+        style="@style/Widget.AppCompat.Button"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:padding="10dp"/>
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="40dp"
+        android:background="@drawable/rounded_corners"
+        android:fadeScrollbars="false"
+        android:onClick="logout_result"
+        android:paddingStart="80dp"
+        android:paddingEnd="80dp"
+        android:text="Logout"
+        android:textColor="@android:color/white"
+        android:textSize="24sp" />
 
 </LinearLayout>

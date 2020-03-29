@@ -205,24 +205,24 @@ public class MainActivity extends AppCompatActivity {
         long oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
 
-
-        new AlertDialog.Builder(this)
-                .setIcon(android.R.drawable.ic_dialog_alert)
-                .setTitle("Confirm Values")
-                .setMessage(    "Patient age : "+age + "\n"+
-                                "Gender : " + gender + "\n"+
-                                "Old INR : " + oldINR + "\n"+
-                                "New INR : " + newINR + "\n"+
-                                "Old Dosage : " + oldDose)
-                .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        predictDosage(view);
-                    }
-                })
-                .setNegativeButton("Change",null)
-                .show();
-
+        if(flag==0) {
+            new AlertDialog.Builder(this)
+                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    .setTitle("Confirm Values")
+                    .setMessage("Patient age : " + age + "\n" +
+                            "Gender : " + gender + "\n" +
+                            "Old INR : " + oldINR + "\n" +
+                            "New INR : " + newINR + "\n" +
+                            "Old Dosage : " + oldDose)
+                    .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            predictDosage(view);
+                        }
+                    })
+                    .setNegativeButton("Change", null)
+                    .show();
+        }
     }
 
 
