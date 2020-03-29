@@ -8,7 +8,8 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
 
         private String gender,procedure;
         private int age;
-        private long oldINRValue, newINRValue,oldDose;
+        private float oldINRValue, newINRValue;
+        private long oldDose;
 
         public PatientWarfarinMedicalData(Builder builder){
             this.gender = builder.gender;
@@ -31,11 +32,11 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
         return age;
     }
 
-    public long getOldINRValue() {
+    public float getOldINRValue() {
         return oldINRValue;
     }
 
-    public long getNewINRValue() {
+    public float getNewINRValue() {
         return newINRValue;
     }
 
@@ -46,7 +47,8 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
     public static class Builder{
             private String gender,procedure;
             private int age;
-            private long oldINRValue, newINRValue,oldDose;
+            private float oldINRValue, newINRValue;
+            private long oldDose;
 
             private Builder() {}
 
@@ -69,12 +71,12 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
                 return this;
             }
 
-            public Builder setOldINRValue(long oldINRValue){
+            public Builder setOldINRValue(float oldINRValue){
                 this.oldINRValue = oldINRValue;
                 return this;
             }
 
-            public Builder setNewINRValue(long newINRValue){
+            public Builder setNewINRValue(float newINRValue){
                 this.newINRValue = newINRValue;
                 return this;
             }

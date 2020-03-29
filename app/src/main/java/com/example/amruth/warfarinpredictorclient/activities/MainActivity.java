@@ -78,8 +78,8 @@ public class MainActivity extends AppCompatActivity {
     ageInput.setText();
 */
     public static int patientAge=0;
-    public static long oldINRValue=0;
-    public static long newINRValue=0;
+    public static float oldINRValue=0;
+    public static float newINRValue=0;
     public static long oldDosage=0;
     private int position = 0;
     private RelativeLayout loadMain;
@@ -200,8 +200,8 @@ public class MainActivity extends AppCompatActivity {
 
         PatientMedicalData patientMedicalData = getPatientDataFromUI();
         int age = patientMedicalData.getAge();
-        long oldINR = patientMedicalData.getOldINRValue();
-        long newINR = patientMedicalData.getNewINRValue();
+        float oldINR = patientMedicalData.getOldINRValue();
+        float newINR = patientMedicalData.getNewINRValue();
         long oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
 
@@ -411,7 +411,7 @@ public class MainActivity extends AppCompatActivity {
         EditText oldINRInput = (EditText)findViewById(R.id.patient_oldINR);
         boolean flag2=oldINRInput.getText().toString().isEmpty();
         if (!flag2){
-            oldINRValue = (long)Float.parseFloat(oldINRInput.getText().toString());
+            oldINRValue = (float)Float.parseFloat(oldINRInput.getText().toString());
         }
         else{
             flag=1;
@@ -421,7 +421,7 @@ public class MainActivity extends AppCompatActivity {
         EditText newINRInput = (EditText)findViewById(R.id.patient_newINR);
         boolean flag3=newINRInput.getText().toString().isEmpty();
         if (!flag3){
-            newINRValue = (long)Float.parseFloat(newINRInput.getText().toString());
+            newINRValue = (float)Float.parseFloat(newINRInput.getText().toString());
             if (newINRValue<2 || newINRValue>5){
                 Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
                 //meetDocToast.setDuration(10);

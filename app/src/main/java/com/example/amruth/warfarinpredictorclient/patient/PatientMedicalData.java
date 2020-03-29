@@ -11,9 +11,9 @@ public interface PatientMedicalData {
 
     public int getAge();
 
-    public long getOldINRValue();
+    public float getOldINRValue();
 
-    public long getNewINRValue();
+    public float getNewINRValue();
 
     public long getOldDose();
 
