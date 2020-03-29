@@ -412,6 +412,17 @@ public class MainActivity extends AppCompatActivity {
         boolean flag2=oldINRInput.getText().toString().isEmpty();
         if (!flag2){
             oldINRValue = (float)Float.parseFloat(oldINRInput.getText().toString());
+            if (oldINRValue<1.7 || oldINRValue>5.5){
+                Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
+                //meetDocToast.setDuration(10);
+                meetDocToast.show();
+                //Intent i=new Intent(MainActivity.this,MainActivity.class);
+                //finish();
+                //overridePendingTransition(0,0);
+                //startActivity(i);
+                //overridePendingTransition(0,0);
+                flag=1;
+            }
         }
         else{
             flag=1;
@@ -422,7 +433,7 @@ public class MainActivity extends AppCompatActivity {
         boolean flag3=newINRInput.getText().toString().isEmpty();
         if (!flag3){
             newINRValue = (float)Float.parseFloat(newINRInput.getText().toString());
-            if (newINRValue<2 || newINRValue>5){
+            if (newINRValue<1.6 || newINRValue>5.5){
                 Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
                 //meetDocToast.setDuration(10);
                 meetDocToast.show();
@@ -444,6 +455,11 @@ public class MainActivity extends AppCompatActivity {
 
         if(!flag4){
             oldDosage = (long)Float.parseFloat(oldDosageInput.getText().toString());
+            if (oldDosage<1 || oldDosage>20){
+                Toast meetDocToast = Toast.makeText(this,"Enter A Valid Dosage Value",Toast.LENGTH_LONG );
+                meetDocToast.show();
+                flag=1;
+            }
         }
         else{
             flag=1;
