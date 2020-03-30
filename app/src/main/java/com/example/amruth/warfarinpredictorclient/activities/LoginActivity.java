@@ -8,6 +8,7 @@ import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.support.constraint.ConstraintLayout;
+import android.support.design.widget.TextInputLayout;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
@@ -44,6 +45,12 @@ public class LoginActivity extends AppCompatActivity {
     int flag=0;
     int clickCount=0;
     Button btn;
+    private EditText userLog;
+    private TextInputLayout userlogBox;
+    private EditText passlog;
+    private TextInputLayout passLogBox;
+    private Button logBut;
+
 
     private RelativeLayout loadLay;
 
@@ -53,6 +60,15 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+        userLog = (EditText) findViewById(R.id.Username1);
+        userlogBox = (TextInputLayout) findViewById(R.id.Username);
+        passlog = (EditText) findViewById(R.id.Password1);
+        passLogBox = (TextInputLayout) findViewById(R.id.Password);
+        logBut = (Button) findViewById(R.id.loginButton);
+
+        userLog.setNextFocusDownId(R.id.Password1);
+        passlog.setNextFocusDownId(R.id.loginButton);
 
         loadLay = (RelativeLayout)findViewById(R.id.loadViewId);
 
@@ -69,7 +85,6 @@ public class LoginActivity extends AppCompatActivity {
 
     public void requestLogin(View view) {
 
-        loadLay.setVisibility(View.VISIBLE);
         boolean netcheck=isNetworkConnected();
         Log.i(lOGAPPENDER,"Net has been checked");
         if(!netcheck){
@@ -79,9 +94,15 @@ public class LoginActivity extends AppCompatActivity {
             Log.i(lOGAPPENDER,"Dialog created n shown");
         }
         else{
-        if (flag==0){
 
         final ImmutableMap<String,String> loginCredentials = getLoginCredentials();
+
+        if (flag == 1){
+            return;
+        }
+
+        loadLay.setVisibility(View.VISIBLE);
+
 
         RequestQueue loginRequestQueue = RequestQueueSingleton.getInstance(this.getApplicationContext())
                 .getRequestQueue();
@@ -132,7 +153,7 @@ public class LoginActivity extends AppCompatActivity {
 
 
         loginRequestQueue.add(loginRequest);
-    }}}
+    }}
 
 
 
@@ -181,10 +202,25 @@ public class LoginActivity extends AppCompatActivity {
     private ImmutableMap<String, String> getLoginCredentials() {
         String username = getUserNameFromUI();
         String password = getPasswordFromUI();
-        if (username.isEmpty() || password.isEmpty()){
-            flag=1;
-            Toast toast1 = Toast.makeText(getBaseContext(), "NULL username or password", Toast.LENGTH_LONG);
-            toast1.show();
+        if (username.length() < 5 || password.length() < 5 || username.contains(" ")){
+
+            flag = 1;
+
+            if (username.length() < 4){
+                userlogBox.setError("Username needs to be at least 4 characters.");
+            }
+            else if(username.contains(" ")){
+                userlogBox.setError("Spaces are not allowed");
+            }
+            else{
+                userlogBox.setErrorEnabled(false);
+            }
+            if(password.length() < 4){
+                passLogBox.setError("Password needs to be at least 4 characters.");
+            }
+            else{
+                passLogBox.setErrorEnabled(false);
+            }
             /*
             Intent i=new Intent(LoginActivity.this,LoginActivity.class);
             finish();
@@ -193,10 +229,14 @@ public class LoginActivity extends AppCompatActivity {
             overridePendingTransition(0,0);
 
              */
-            btn= (Button) findViewById(R.id.loginButton);
-            btn.setVisibility(View.GONE);
+            loadLay.setVisibility(View.GONE);
+        }else{
+            flag = 0;
+            userlogBox.setErrorEnabled(false);
+            passLogBox.setErrorEnabled(false);
         }
-        ImmutableMap<String,String> credentails = buildCredentialsMap(username,password);
+
+        ImmutableMap<String, String> credentails = buildCredentialsMap(username, password);
         return credentails;
     }
 
@@ -209,13 +249,11 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private String getPasswordFromUI() {
-        EditText passwordInput = (EditText)findViewById(R.id.Password);
-        return passwordInput.getText().toString();
+        return passlog.getText().toString();
     }
 
     private String getUserNameFromUI() {
-        EditText userNameInput = (EditText)findViewById(R.id.Username);
-        return userNameInput.getText().toString();
+        return userLog.getText().toString();
     }
     private boolean isNetworkConnected() {
         boolean connected = false;

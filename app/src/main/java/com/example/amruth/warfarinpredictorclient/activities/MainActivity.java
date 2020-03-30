@@ -9,6 +9,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.design.widget.TabLayout;
+import android.support.design.widget.TextInputLayout;
 import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
@@ -34,6 +35,7 @@ import com.example.amruth.warfarinpredictorclient.patient.PatientWarfarinMedical
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.w3c.dom.Text;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -83,6 +85,10 @@ public class MainActivity extends AppCompatActivity {
     public static long oldDosage=0;
     private int position = 0;
     private RelativeLayout loadMain;
+    private TextInputLayout ageBox;
+    private TextInputLayout newInrBox;
+    private TextInputLayout oldInrBox;
+    private TextInputLayout dosageBox;
 
 
 
@@ -96,6 +102,11 @@ public class MainActivity extends AppCompatActivity {
 
         loadMain = (RelativeLayout)findViewById(R.id.loadMainId);
         loadMain.setVisibility(View.GONE);
+
+        ageBox = (TextInputLayout) findViewById(R.id.patient_age_box);
+        newInrBox = (TextInputLayout) findViewById(R.id.patient_newINR_box);
+        oldInrBox = (TextInputLayout) findViewById(R.id.patient_oldINR_box);
+        dosageBox = (TextInputLayout) findViewById(R.id.patient_previous_dosage_box);
 
         TabLayout mTabLayout = (TabLayout)findViewById(R.id.genderTab);
 
@@ -400,10 +411,14 @@ public class MainActivity extends AppCompatActivity {
         EditText ageInput = (EditText)findViewById(R.id.patient_age);
         boolean flag1=ageInput.getText().toString().isEmpty();
         if (!flag1){
+            ageBox.setErrorEnabled(false);
             patientAge = Integer.parseInt(ageInput.getText().toString());
         }
         else{
             flag=1;
+
+            ageBox.setError("Please enter valid Age.");
+
             Log.i(logAppender, "Please enter age");
         }
 

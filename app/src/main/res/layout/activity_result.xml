@@ -45,7 +45,8 @@
     <android.support.v7.widget.RecyclerView
         android:id="@+id/resultList"
         android:layout_width="match_parent"
-        android:layout_height="500dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_gravity="center"
         android:padding="10dp" />
 
@@ -56,14 +57,14 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginStart="40dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
         android:layout_marginEnd="40dp"
         android:background="@drawable/rounded_corners"
         android:fadeScrollbars="false"
         android:onClick="logout_result"
-        android:paddingStart="80dp"
-        android:paddingEnd="80dp"
         android:text="Logout"
+        android:textAlignment="center"
         android:textColor="@android:color/white"
         android:textSize="24sp" />
 
