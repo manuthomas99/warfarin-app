@@ -82,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
     public static int patientAge=0;
     public static float oldINRValue=0;
     public static float newINRValue=0;
-    public static long oldDosage=0;
+    public static float oldDosage=0;
     private int position = 0;
     private RelativeLayout loadMain;
     private TextInputLayout ageBox;
@@ -213,7 +213,7 @@ public class MainActivity extends AppCompatActivity {
         int age = patientMedicalData.getAge();
         float oldINR = patientMedicalData.getOldINRValue();
         float newINR = patientMedicalData.getNewINRValue();
-        long oldDose = patientMedicalData.getOldDose();
+        float oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
 
         if(flag==0) {
@@ -468,12 +468,29 @@ public class MainActivity extends AppCompatActivity {
         EditText oldDosageInput = (EditText)findViewById(R.id.patient_previous_dosage);
         boolean flag4=oldDosageInput.getText().toString().isEmpty();
 
-        if(!flag4){
-            oldDosage = (long)Float.parseFloat(oldDosageInput.getText().toString());
-            if (oldDosage<1 || oldDosage>20){
-                Toast meetDocToast = Toast.makeText(this,"Enter A Valid Dosage Value",Toast.LENGTH_LONG );
-                meetDocToast.show();
-                flag=1;
+        if(!flag4) {
+            oldDosage =0;
+            try {
+                String[] dosageString = oldDosageInput.getText().toString().split(" ");
+                long dosSum=0;
+                for(String s : dosageString){
+                    int dos;
+                    dos = Integer.parseInt(s);
+                    if (dos < 1 || dos > 20 || dosageString.length!=4) {
+                        Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
+                        meetDocToast.show();
+                        flag = 1;
+                        break;
+                    }
+                    dosSum += dos;
+                }
+                oldDosage=(float) dosSum/dosageString.length;
+
+
+            }catch(Exception e){
+                flag =1;
+                Log.i(logAppender, e.toString());
+                Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
             }
         }
         else{

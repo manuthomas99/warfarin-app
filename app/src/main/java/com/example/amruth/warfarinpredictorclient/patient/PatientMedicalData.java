@@ -15,6 +15,6 @@ public interface PatientMedicalData {
 
     public float getNewINRValue();
 
-    public long getOldDose();
+    public float getOldDose();
 
 }

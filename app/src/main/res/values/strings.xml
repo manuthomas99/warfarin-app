@@ -8,7 +8,7 @@
     <string name="age_autofill">Age</string>
     <string name="oldINR_autofill">Old INR Value</string>
     <string name="newINR_autofill">New INR Value</string>
-    <string name="oldDosage_autofill">Old Dosage</string>
+    <string name="oldDosage_autofill">Four Previous Dosages</string>
     <string-array name="procedure_list">
         <item>MVR</item>
         <item>DVR</item>
