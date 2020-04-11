@@ -337,7 +337,6 @@ public class MainActivity extends AppCompatActivity {
                         Intent resultIntent = new Intent(getBaseContext(),ResultActivity.class);
                     resultIntent.putExtra("dosage",predictedDosage);
                     resultIntent.putExtra("drugID",drugposition);
-                    Log.i("Drugpos",String.valueOf(drugposition));
                     startActivity(resultIntent);}
                 }
             }, new Response.ErrorListener() {

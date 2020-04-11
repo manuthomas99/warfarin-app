@@ -54,7 +54,7 @@ public class ResultActivity extends AppCompatActivity {
 
         TextView drugText = (TextView) findViewById(R.id.drugName);
         drugID = getIntent().getExtras().getInt("drugID");
-        Log.i("DrugID",String.valueOf(drugID));
+        //drugID =1 if acitrom else 0 for warfarin
         if(drugID==1){
             drugText.setText("Acitrom Dosage for next week is");
         }
@@ -81,7 +81,7 @@ public class ResultActivity extends AppCompatActivity {
     // Getting the predicted dosage value passed from the main activity
     private double getPredictedDosageFromIntent() {
         String predictedDosageText = getIntent().getExtras().getString("dosage");
-        //drugID =1 if acitrom else 0 for warfarin
+
         return Double.parseDouble(predictedDosageText);
     }
 
