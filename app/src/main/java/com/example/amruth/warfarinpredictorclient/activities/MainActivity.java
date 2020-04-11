@@ -399,13 +399,78 @@ public class MainActivity extends AppCompatActivity {
 
     private PatientMedicalData getPatientDataFromUI(){
 
+        String alertMessage="";
+        /*
         Toast ageToast = Toast.makeText(this,"Please enter age",Toast.LENGTH_LONG );
         Toast oldinrToast = Toast.makeText(this,"Please enter old INR value",Toast.LENGTH_LONG );
         Toast newinrToast = Toast.makeText(this,"Please enter new INR value",Toast.LENGTH_LONG );
         Toast olddosageToast = Toast.makeText(this,"Please enter old Dosage value",Toast.LENGTH_LONG );
-
+        */
         flag = 0;
 
+
+
+
+
+        EditText oldDosageInput = (EditText)findViewById(R.id.patient_previous_dosage);
+        boolean flag4=oldDosageInput.getText().toString().isEmpty();
+
+        if(!flag4) {
+            oldDosage =0;
+            try {
+                String[] dosageString = oldDosageInput.getText().toString().split(" ");
+                long dosSum=0;
+                for(String s : dosageString){
+                    int dos;
+                    dos = Integer.parseInt(s);
+                    if (dos < 1 || dos > 20 || dosageString.length!=4) {
+                        //Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
+                        //meetDocToast.show();
+                        alertMessage = "Please Enter Valid Dosage Values";
+                        flag = 1;
+                        break;
+                    }
+                    dosSum += dos;
+                }
+                oldDosage=(float) dosSum/dosageString.length;
+
+
+            }catch(Exception e){
+                flag =1;
+                Log.i(logAppender, e.toString());
+                //Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
+                alertMessage = "Please Enter Valid Dosage Values";
+            }
+        }
+        else{
+            flag=1;
+            Log.i(logAppender, "Old Dosage value is null");
+            alertMessage = "Please Enter Previous Dosage Values";
+        }
+
+
+        EditText newINRInput = (EditText)findViewById(R.id.patient_newINR);
+        boolean flag3=newINRInput.getText().toString().isEmpty();
+        if (!flag3){
+            newINRValue = (float)Float.parseFloat(newINRInput.getText().toString());
+        }
+        else{
+            flag=1;
+            Log.i(logAppender, "New INR value is null");
+            alertMessage ="Please enter new INR value";
+        }
+
+
+        EditText oldINRInput = (EditText)findViewById(R.id.patient_oldINR);
+        boolean flag2=oldINRInput.getText().toString().isEmpty();
+        if (!flag2){
+            oldINRValue = (float)Float.parseFloat(oldINRInput.getText().toString());
+        }
+        else{
+            flag=1;
+            Log.i(logAppender, "Old INR value is null");
+            alertMessage ="Please enter old INR value";
+        }
 
 
         EditText ageInput = (EditText)findViewById(R.id.patient_age);
@@ -420,83 +485,12 @@ public class MainActivity extends AppCompatActivity {
             ageBox.setError("Please enter valid Age.");
 
             Log.i(logAppender, "Please enter age");
+            alertMessage ="Please enter age.";
         }
 
 
-        EditText oldINRInput = (EditText)findViewById(R.id.patient_oldINR);
-        boolean flag2=oldINRInput.getText().toString().isEmpty();
-        if (!flag2){
-            oldINRValue = (float)Float.parseFloat(oldINRInput.getText().toString());
-            if (oldINRValue<1.7 || oldINRValue>5.5){
-                Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
-                //meetDocToast.setDuration(10);
-                meetDocToast.show();
-                //Intent i=new Intent(MainActivity.this,MainActivity.class);
-                //finish();
-                //overridePendingTransition(0,0);
-                //startActivity(i);
-                //overridePendingTransition(0,0);
-                flag=1;
-            }
-        }
-        else{
-            flag=1;
-            Log.i(logAppender, "Old INR value is null");
-        }
-
-        EditText newINRInput = (EditText)findViewById(R.id.patient_newINR);
-        boolean flag3=newINRInput.getText().toString().isEmpty();
-        if (!flag3){
-            newINRValue = (float)Float.parseFloat(newINRInput.getText().toString());
-            if (newINRValue<2 || newINRValue>4){
-                Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
-                //meetDocToast.setDuration(10);
-                meetDocToast.show();
-                //Intent i=new Intent(MainActivity.this,MainActivity.class);
-                //finish();
-                //overridePendingTransition(0,0);
-                //startActivity(i);
-                //overridePendingTransition(0,0);
-                flag=1;
-            }
-        }
-        else{
-            flag=1;
-            Log.i(logAppender, "New INR value is null");
-        }
-
-        EditText oldDosageInput = (EditText)findViewById(R.id.patient_previous_dosage);
-        boolean flag4=oldDosageInput.getText().toString().isEmpty();
-
-        if(!flag4) {
-            oldDosage =0;
-            try {
-                String[] dosageString = oldDosageInput.getText().toString().split(" ");
-                long dosSum=0;
-                for(String s : dosageString){
-                    int dos;
-                    dos = Integer.parseInt(s);
-                    if (dos < 1 || dos > 20 || dosageString.length!=4) {
-                        Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
-                        meetDocToast.show();
-                        flag = 1;
-                        break;
-                    }
-                    dosSum += dos;
-                }
-                oldDosage=(float) dosSum/dosageString.length;
 
 
-            }catch(Exception e){
-                flag =1;
-                Log.i(logAppender, e.toString());
-                Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
-            }
-        }
-        else{
-            flag=1;
-            Log.i(logAppender, "Old Dosage value is null");
-        }
 
         //Intent i=new Intent(MainActivity.this,MainActivity.class);
        /*
@@ -532,6 +526,37 @@ public class MainActivity extends AppCompatActivity {
         //overridePendingTransition(0,0);
         //startActivity(i);
         //overridePendingTransition(0,0);       */
+
+        AlertDialog.Builder alert = new AlertDialog.Builder(this)
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setTitle(alertMessage)
+                .setPositiveButton("OK", null);
+
+        if(flag==1){
+            alert.show();
+        }
+
+        if(flag==0) {
+            if (oldINRValue < 1.7 || oldINRValue > 5.5 || newINRValue < 2 || newINRValue > 4) {
+                //Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
+                //meetDocToast.setDuration(10);
+                //meetDocToast.show();
+                //Intent i=new Intent(MainActivity.this,MainActivity.class);
+                //finish();
+                //overridePendingTransition(0,0);
+                //startActivity(i);
+                //overridePendingTransition(0,0);
+                flag = 1;
+                alertMessage = "Contact Your Physician";
+                new AlertDialog.Builder(this)
+                        .setIcon(android.R.drawable.ic_dialog_alert)
+                        .setTitle(alertMessage)
+                        .setPositiveButton("OK", null).show();
+            }
+        }
+
+        /*
+
         if (flag1)
             ageToast.show();
         if (flag2)
@@ -540,6 +565,8 @@ public class MainActivity extends AppCompatActivity {
             newinrToast.show();
         if(flag4)
             olddosageToast.show();
+        */
+
 
 /*
         int patientAge=0;
