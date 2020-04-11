@@ -84,11 +84,13 @@ public class MainActivity extends AppCompatActivity {
     public static float newINRValue=0;
     public static float oldDosage=0;
     private int position = 0;
+    private static int drugposition = 0;
     private RelativeLayout loadMain;
     private TextInputLayout ageBox;
     private TextInputLayout newInrBox;
     private TextInputLayout oldInrBox;
     private TextInputLayout dosageBox;
+    private String prevDosages;
 
 
 
@@ -114,6 +116,25 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
                 position = tab.getPosition();
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
+        TabLayout dTabLayout = (TabLayout)findViewById(R.id.drugTab);
+
+        dTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                drugposition = tab.getPosition();
             }
 
             @Override
@@ -213,8 +234,14 @@ public class MainActivity extends AppCompatActivity {
         int age = patientMedicalData.getAge();
         float oldINR = patientMedicalData.getOldINRValue();
         float newINR = patientMedicalData.getNewINRValue();
-        float oldDose = patientMedicalData.getOldDose();
+        //float oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
+        String drugString;
+        if(drugposition==1){
+            drugString="Acitrom";
+        }else{
+            drugString ="Warfarin";
+        }
 
         if(flag==0) {
             new AlertDialog.Builder(this)
@@ -222,9 +249,10 @@ public class MainActivity extends AppCompatActivity {
                     .setTitle("Confirm Values")
                     .setMessage("Patient age : " + age + "\n" +
                             "Gender : " + gender + "\n" +
+                            "Drug : " + drugString + "\n" +
                             "Old INR : " + oldINR + "\n" +
                             "New INR : " + newINR + "\n" +
-                            "Old Dosage : " + oldDose)
+                            "Previous Dosages : " + prevDosages)
                     .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
@@ -282,11 +310,15 @@ public class MainActivity extends AppCompatActivity {
                 public void onResponse(JSONObject response) {
                     Log.d(logAppender, "Response received");
                     String predictedDosage = response.optString("response");
+                    if(drugposition==1){
+                        double acitromDose = Double.parseDouble(predictedDosage)/2;
+                        predictedDosage = String.valueOf(acitromDose);
+                    }
                     Log.d(logAppender,"Predicted dosage is " + predictedDosage);
                     System.out.println(response.toString());
                     //check for negative predocted value of dosage
                    // int pd = Integer.parseInt(predictedDosage);
-                    if (predictedDosage.charAt(0) == '-' && newINRValue>=2 && newINRValue<=5){
+                    if (predictedDosage.charAt(0) == '-' && newINRValue>=2 && newINRValue<=4){
                        Toast negToast = Toast.makeText(getApplicationContext(),"The App cannot help you. Contact Physician",Toast.LENGTH_LONG );
                         //meetDocToast.setDuration(10);
                         negToast.show();
@@ -304,6 +336,8 @@ public class MainActivity extends AppCompatActivity {
                         Log.i(logAppender,"Checked flag");
                         Intent resultIntent = new Intent(getBaseContext(),ResultActivity.class);
                     resultIntent.putExtra("dosage",predictedDosage);
+                    resultIntent.putExtra("drugID",drugposition);
+                    Log.i("Drugpos",String.valueOf(drugposition));
                     startActivity(resultIntent);}
                 }
             }, new Response.ErrorListener() {
@@ -418,34 +452,38 @@ public class MainActivity extends AppCompatActivity {
         if(!flag4) {
             oldDosage =0;
             try {
-                String[] dosageString = oldDosageInput.getText().toString().split(" ");
+                prevDosages = oldDosageInput.getText().toString();
+                String[] dosageString = prevDosages.split(" ");
                 long dosSum=0;
                 for(String s : dosageString){
                     int dos;
                     dos = Integer.parseInt(s);
-                    if (dos < 1 || dos > 20 || dosageString.length!=4) {
+                    if (dos < 1 || dos > 20 || dosageString.length<3||dosageString.length>4) {
                         //Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
                         //meetDocToast.show();
-                        alertMessage = "Please Enter Valid Dosage Values";
+                        alertMessage = "Please Enter 3 or 4 Valid Dosage Values";
                         flag = 1;
                         break;
                     }
                     dosSum += dos;
                 }
                 oldDosage=(float) dosSum/dosageString.length;
+                if(drugposition==1){
+                    oldDosage=oldDosage*2;
+                }
 
 
             }catch(Exception e){
                 flag =1;
                 Log.i(logAppender, e.toString());
                 //Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
-                alertMessage = "Please Enter Valid Dosage Values";
+                alertMessage = "Please Enter 3 or 4 Valid Dosage Values";
             }
         }
         else{
             flag=1;
             Log.i(logAppender, "Old Dosage value is null");
-            alertMessage = "Please Enter Previous Dosage Values";
+            alertMessage = "Please Enter 3 or 4 Previous Dosage Values";
         }
 
 
@@ -668,6 +706,7 @@ public class MainActivity extends AppCompatActivity {
         }else{
             gender = "Female";
         }
+
 
        // Spinner genderInput = (Spinner)findViewById(R.id.patient_gender);
        // String gender = genderInput.getItemAtPosition(genderInput.getSelectedItemPosition()).toString();

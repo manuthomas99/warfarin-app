@@ -32,6 +32,7 @@ public class ResultActivity extends AppCompatActivity {
     private  Map<Date,Integer> dailyDosageList;
     private static final Integer SEQUENCE_LENGTH = 7;
     private static String logAppender = "WarfarinPredictorClient";
+    private int  drugID;
 
     RecyclerView recyclerView;
     PredAdapter adapter;
@@ -51,6 +52,15 @@ public class ResultActivity extends AppCompatActivity {
         // Getting value passed from the main activity
         double predictedDosage = getPredictedDosageFromIntent();
 
+        TextView drugText = (TextView) findViewById(R.id.drugName);
+        drugID = getIntent().getExtras().getInt("drugID");
+        Log.i("DrugID",String.valueOf(drugID));
+        if(drugID==1){
+            drugText.setText("Acitrom Dosage for next week is");
+        }
+        else{
+            drugText.setText("Warfarin Dosage for next week is");
+        }
         // The predicted dosage values for all 30 days
         setDailyDosageList(predictedDosage);
 
@@ -71,6 +81,7 @@ public class ResultActivity extends AppCompatActivity {
     // Getting the predicted dosage value passed from the main activity
     private double getPredictedDosageFromIntent() {
         String predictedDosageText = getIntent().getExtras().getString("dosage");
+        //drugID =1 if acitrom else 0 for warfarin
         return Double.parseDouble(predictedDosageText);
     }
 
