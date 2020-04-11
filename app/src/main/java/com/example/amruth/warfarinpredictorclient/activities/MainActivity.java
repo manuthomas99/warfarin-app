@@ -448,7 +448,7 @@ public class MainActivity extends AppCompatActivity {
         boolean flag3=newINRInput.getText().toString().isEmpty();
         if (!flag3){
             newINRValue = (float)Float.parseFloat(newINRInput.getText().toString());
-            if (newINRValue<1.6 || newINRValue>5.5){
+            if (newINRValue<2 || newINRValue>4){
                 Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
                 //meetDocToast.setDuration(10);
                 meetDocToast.show();

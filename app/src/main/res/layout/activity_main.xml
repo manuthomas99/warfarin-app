@@ -159,11 +159,6 @@
                 android:inputType="numberDecimal" />
         </android.support.design.widget.TextInputLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
-
         <Button
             android:id="@+id/submit"
             style="@style/Widget.AppCompat.Button"
@@ -171,7 +166,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginStart="40dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="50dp"
             android:layout_marginEnd="40dp"
             android:background="@drawable/rounded_corners"
             android:fadeScrollbars="false"
