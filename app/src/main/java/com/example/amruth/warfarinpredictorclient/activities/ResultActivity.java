@@ -114,7 +114,34 @@ public class ResultActivity extends AppCompatActivity {
                 predictionListSum += number;
             }
         }
-        return predictionList;
+        ArrayList<Integer> left = new ArrayList<Integer>();
+        ArrayList<Integer> right = new ArrayList<Integer>();
+        ArrayList<Integer> result = new ArrayList<Integer>();
+
+        // For Loop for iterating ArrayList
+        for (int i = 0; i < predictionList.size(); i++)
+        {	if (predictionList.get(i)==predictionList.get(0))
+            left.add(predictionList.get(i));
+        else
+            right.add(predictionList.get(i));    }
+
+        int i=0,j=0,k=0;
+        while(i<predictionList.size()){
+            if (j<left.size())
+                result.add(left.get(j));
+            if (k<right.size())
+                result.add(right.get(k));
+            i++;j++;k++;
+
+        }
+        Log.i(logAppender,"The sequence is "+result);
+
+        return result;
+
+
+
+
+
     }
 
     private Calendar getCurrentCalender() {
