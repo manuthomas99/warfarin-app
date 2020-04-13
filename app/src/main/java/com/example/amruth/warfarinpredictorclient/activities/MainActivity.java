@@ -83,14 +83,14 @@ public class MainActivity extends AppCompatActivity {
     public static float oldINRValue=0;
     public static float newINRValue=0;
     public static float oldDosage=0;
-    private int position = 0;
+    private static int position = 0;
     private static int drugposition = 0;
     private RelativeLayout loadMain;
     private TextInputLayout ageBox;
     private TextInputLayout newInrBox;
     private TextInputLayout oldInrBox;
     private TextInputLayout dosageBox;
-    private String prevDosages;
+    private static String prevDosages = "";
 
 
 
@@ -217,10 +217,20 @@ public class MainActivity extends AppCompatActivity {
             newINRInput.setText(newINRValue+"");}
 
             oldDosageInput = (EditText)findViewById(R.id.patient_previous_dosage);
-            if (oldDosage==0){
+            if (prevDosages==""){
                 oldDosageInput.setText("");
             }else{
-            oldDosageInput.setText(oldDosage+"");}
+            oldDosageInput.setText(prevDosages);}
+
+            if(drugposition==1){
+                dTabLayout.getTabAt(1).select();
+            }
+
+            if(position==1){
+                mTabLayout.getTabAt(1).select();
+            }
+
+
 
 
         }
@@ -457,10 +467,10 @@ public class MainActivity extends AppCompatActivity {
                 for(String s : dosageString){
                     int dos;
                     dos = Integer.parseInt(s);
-                    if (dos < 1 || dos > 20 || dosageString.length<3||dosageString.length>4) {
+                    if (dos < 1 || dos > 20 || dosageString.length<1||dosageString.length>4) {
                         //Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
                         //meetDocToast.show();
-                        alertMessage = "Please Enter 3 or 4 Valid Dosage Values";
+                        alertMessage = "Please Enter Up To 4 Valid Dosage Values";
                         flag = 1;
                         break;
                     }
@@ -476,13 +486,13 @@ public class MainActivity extends AppCompatActivity {
                 flag =1;
                 Log.i(logAppender, e.toString());
                 //Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
-                alertMessage = "Please Enter 3 or 4 Valid Dosage Values";
+                alertMessage = "Please Enter Up To 4 Valid Dosage Values";
             }
         }
         else{
             flag=1;
             Log.i(logAppender, "Old Dosage value is null");
-            alertMessage = "Please Enter 3 or 4 Previous Dosage Values";
+            alertMessage = "Please Enter Up To 4 Previous Dosage Values";
         }
 
 
