@@ -145,7 +145,8 @@
                 android:layout_height="match_parent"
                 android:ems="10"
                 android:hint="@string/oldINR_autofill"
-                android:inputType="numberDecimal" />
+                android:inputType="numberDecimal"
+                android:nextFocusDown="@+id/patient_newINR"/>
             </android.support.design.widget.TextInputLayout>
 
 
@@ -202,7 +203,8 @@
             android:paddingEnd="80dp"
             android:text="Predict"
             android:textColor="@android:color/white"
-            android:textSize="24sp" />
+            android:textSize="24sp"
+            android:focusableInTouchMode="true"/>
 
         <Button
             android:id="@+id/logout_main"
