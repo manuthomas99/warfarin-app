@@ -203,8 +203,8 @@
             android:paddingEnd="80dp"
             android:text="Predict"
             android:textColor="@android:color/white"
-            android:textSize="24sp"
-            android:focusableInTouchMode="true"/>
+            android:textSize="24sp"/>
+            //android:focusableInTouchMode="true"/>
 
         <Button
             android:id="@+id/logout_main"
