@@ -464,9 +464,11 @@ public class MainActivity extends AppCompatActivity {
                 prevDosages = oldDosageInput.getText().toString();
                 String[] dosageString = prevDosages.split(" ");
                 long dosSum=0;
-                for(String s : dosageString){
+                int count=0;
+                //for(String s : dosageString){
+                for(int i=0;i<dosageString.length;i++){
                     int dos;
-                    dos = Integer.parseInt(s);
+                    dos = Integer.parseInt(dosageString[i]);
                     if (dos < 1 || dos > 20 || dosageString.length<1||dosageString.length>4) {
                         //Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
                         //meetDocToast.show();
@@ -475,8 +477,16 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     }
                     dosSum += dos;
+                    count++;
+                    //Make oldDosage into a 7 day sequence
+                    if(i==dosageString.length-1 && count <7) {
+                        i = -1;
+                    }else if(count==7){
+                        break;
+                    }
                 }
-                oldDosage=(float) dosSum/dosageString.length;
+                //Toast.makeText(this, "dossum : "+ dosSum, Toast.LENGTH_SHORT).show();
+                oldDosage=(float) dosSum/7;
                 if(drugposition==1){
                     oldDosage=oldDosage*2;
                 }
