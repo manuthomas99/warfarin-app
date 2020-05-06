@@ -244,6 +244,7 @@ public class MainActivity extends AppCompatActivity {
         int age = patientMedicalData.getAge();
         float oldINR = patientMedicalData.getOldINRValue();
         float newINR = patientMedicalData.getNewINRValue();
+        String procedure = patientMedicalData.getProcedure();
         //float oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
         String drugString;
@@ -260,6 +261,7 @@ public class MainActivity extends AppCompatActivity {
                     .setMessage("Patient age : " + age + "\n" +
                             "Gender : " + gender + "\n" +
                             "Drug : " + drugString + "\n" +
+                            "Procedure : " + procedure + "\n" +
                             "Old INR : " + oldINR + "\n" +
                             "New INR : " + newINR + "\n" +
                             "Previous Dosages : " + prevDosages)

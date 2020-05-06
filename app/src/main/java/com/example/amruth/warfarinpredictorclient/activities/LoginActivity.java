@@ -84,6 +84,10 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
+    public void onBackPressed() {
+        //do nothing
+    }
+
     public void requestLogin(View view) {
 
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
