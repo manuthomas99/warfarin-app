@@ -8,11 +8,13 @@ class PatientMedicalDataWarfarinToJSONTransformer implements PatientMedicalDataT
     public JSONObject transform(PatientMedicalData patientMedicalData) {
         JSONObject patientDataJSON = new JSONObject();
         try{
+            patientDataJSON.put("id",patientMedicalData.getPatientID());
             patientDataJSON.put("age",patientMedicalData.getAge());
             patientDataJSON.put("gender",patientMedicalData.getGender());
             patientDataJSON.put("oldINRValue",patientMedicalData.getOldINRValue());
             patientDataJSON.put("newINRValue",patientMedicalData.getNewINRValue());
             patientDataJSON.put("procedure",patientMedicalData.getProcedure());
+            patientDataJSON.put("drug",patientMedicalData.getDrug());
             patientDataJSON.put("oldDose",patientMedicalData.getOldDose());
         }
         catch (JSONException e){

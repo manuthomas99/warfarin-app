@@ -7,6 +7,8 @@ public interface PatientMedicalData {
 
     public String getGender();
 
+    public String getPatientID();
+
     public String getProcedure();
 
     public int getAge();
@@ -16,5 +18,7 @@ public interface PatientMedicalData {
     public float getNewINRValue();
 
     public float getOldDose();
+
+    public String getDrug();
 
 }

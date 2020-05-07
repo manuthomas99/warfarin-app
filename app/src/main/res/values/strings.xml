@@ -6,6 +6,7 @@
         <item>Other</item>
     </string-array>
     <string name="age_autofill">Age</string>
+    <string name="id_autofill">Patient ID</string>
     <string name="oldINR_autofill">Old INR Value</string>
     <string name="newINR_autofill">New INR Value</string>
     <string name="oldDosage_autofill">Previous Dosages</string>

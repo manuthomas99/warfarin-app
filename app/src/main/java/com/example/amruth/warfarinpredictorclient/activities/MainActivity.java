@@ -1,10 +1,8 @@
 package com.example.amruth.warfarinpredictorclient.activities;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
-import android.os.CountDownTimer;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,11 +13,9 @@ import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.android.volley.Request;
@@ -35,7 +31,6 @@ import com.example.amruth.warfarinpredictorclient.patient.PatientWarfarinMedical
 
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.w3c.dom.Text;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -84,9 +79,12 @@ public class MainActivity extends AppCompatActivity {
     public static float newINRValue=0;
     public static float oldDosage=0;
     private static int position = 0;
-    private static int drugposition = 0;
+    private static int drugPosition = 0;
+    private static String drug = "";
+    private static String patientID = "";
     private RelativeLayout loadMain;
     private TextInputLayout ageBox;
+    private TextInputLayout idBox;
     private TextInputLayout newInrBox;
     private TextInputLayout oldInrBox;
     private TextInputLayout dosageBox;
@@ -109,7 +107,7 @@ public class MainActivity extends AppCompatActivity {
         newInrBox = (TextInputLayout) findViewById(R.id.patient_newINR_box);
         oldInrBox = (TextInputLayout) findViewById(R.id.patient_oldINR_box);
         dosageBox = (TextInputLayout) findViewById(R.id.patient_previous_dosage_box);
-
+        idBox = (TextInputLayout) findViewById(R.id.patient_id_box);
         TabLayout mTabLayout = (TabLayout)findViewById(R.id.genderTab);
 
         mTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
@@ -134,7 +132,7 @@ public class MainActivity extends AppCompatActivity {
         dTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
-                drugposition = tab.getPosition();
+                drugPosition = tab.getPosition();
             }
 
             @Override
@@ -150,7 +148,11 @@ public class MainActivity extends AppCompatActivity {
 
         flag=0;
 
+        EditText idInput = (EditText)findViewById(R.id.patient_id);
 
+        if (idInput.getText().equals("")){
+            patientID="";
+        }
 
         EditText ageInput = (EditText)findViewById(R.id.patient_age);
 
@@ -195,6 +197,13 @@ public class MainActivity extends AppCompatActivity {
             welcome.show();}}
             catch (Exception e){Log.i(logAppender,"Null user value");}
 
+            idInput = (EditText)findViewById(R.id.patient_id);
+            if (patientID==""){
+                idInput.setText("");
+            }else{
+                idInput.setText(patientID);
+            }
+
             ageInput = (EditText)findViewById(R.id.patient_age);
             if (patientAge==0){
                 ageInput.setText("");
@@ -222,7 +231,7 @@ public class MainActivity extends AppCompatActivity {
             }else{
             oldDosageInput.setText(prevDosages);}
 
-            if(drugposition==1){
+            if(drugPosition ==1){
                 dTabLayout.getTabAt(1).select();
             }
 
@@ -241,24 +250,23 @@ public class MainActivity extends AppCompatActivity {
     public void askConfirmation(final View view){
 
         PatientMedicalData patientMedicalData = getPatientDataFromUI();
+        String id = patientMedicalData.getPatientID();
         int age = patientMedicalData.getAge();
         float oldINR = patientMedicalData.getOldINRValue();
         float newINR = patientMedicalData.getNewINRValue();
         String procedure = patientMedicalData.getProcedure();
         //float oldDose = patientMedicalData.getOldDose();
         String gender = patientMedicalData.getGender();
-        String drugString;
-        if(drugposition==1){
-            drugString="Acitrom";
-        }else{
-            drugString ="Warfarin";
-        }
+        String drugString = patientMedicalData.getDrug();
+
 
         if(flag==0) {
             new AlertDialog.Builder(this)
                     .setIcon(android.R.drawable.ic_dialog_alert)
                     .setTitle("Confirm Values")
-                    .setMessage("Patient age : " + age + "\n" +
+                    .setMessage(
+                            "Patient ID : " + id + "\n" +
+                            "Patient Age : " + age + "\n" +
                             "Gender : " + gender + "\n" +
                             "Drug : " + drugString + "\n" +
                             "Procedure : " + procedure + "\n" +
@@ -322,7 +330,7 @@ public class MainActivity extends AppCompatActivity {
                 public void onResponse(JSONObject response) {
                     Log.d(logAppender, "Response received");
                     String predictedDosage = response.optString("response");
-                    if(drugposition==1){
+                    if(drugPosition ==1){
                         double acitromDose = Double.parseDouble(predictedDosage)/2;
                         predictedDosage = String.valueOf(acitromDose);
                     }
@@ -348,7 +356,7 @@ public class MainActivity extends AppCompatActivity {
                         Log.i(logAppender,"Checked flag");
                         Intent resultIntent = new Intent(getBaseContext(),ResultActivity.class);
                     resultIntent.putExtra("dosage",predictedDosage);
-                    resultIntent.putExtra("drugID",drugposition);
+                    resultIntent.putExtra("drugID", drugPosition);
                     startActivity(resultIntent);}
                 }
             }, new Response.ErrorListener() {
@@ -489,7 +497,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 //Toast.makeText(this, "dossum : "+ dosSum, Toast.LENGTH_SHORT).show();
                 oldDosage=(float) dosSum/7;
-                if(drugposition==1){
+                if(drugPosition ==1){
                     oldDosage=oldDosage*2;
                 }
 
@@ -545,6 +553,28 @@ public class MainActivity extends AppCompatActivity {
 
             Log.i(logAppender, "Please enter age");
             alertMessage ="Please enter age.";
+        }
+
+
+
+        EditText idInput = (EditText)findViewById(R.id.patient_id);
+        boolean flag0=idInput.getText().toString().isEmpty();
+        if (!flag0){
+            idBox.setErrorEnabled(false);
+            patientID = idInput.getText().toString();
+            if(patientID.length()!=20){
+                idBox.setError("Please enter valid ID.");
+                flag=1;
+                alertMessage ="Please enter valid Patient ID.";
+            }
+        }
+        else{
+            flag=1;
+
+            idBox.setError("Please enter Patient ID.");
+
+            Log.i(logAppender, "Please enter valid ID");
+            alertMessage ="Please enter Patient ID.";
         }
 
 
@@ -729,6 +759,13 @@ public class MainActivity extends AppCompatActivity {
         }
 
 
+        if(drugPosition ==1){
+            drug="Acitrom";
+        }else{
+            drug ="Warfarin";
+        }
+
+
        // Spinner genderInput = (Spinner)findViewById(R.id.patient_gender);
        // String gender = genderInput.getItemAtPosition(genderInput.getSelectedItemPosition()).toString();
 
@@ -736,12 +773,14 @@ public class MainActivity extends AppCompatActivity {
         String procedureType = procedureInput.getItemAtPosition(procedureInput.getSelectedItemPosition()).toString();
 
         PatientMedicalData patientWarfarinMedicalData = PatientWarfarinMedicalData.Builder.newInstance()
+                .setPatientID(patientID)
                 .setAge(patientAge)
                 .setGender(gender)
                 .setOldINRValue(oldINRValue)
                 .setNewINRValue(newINRValue)
                 .setOldDose(oldDosage)
                 .setProcedure(procedureType)
+                .setDrug(drug)
                 .build();
 
         return patientWarfarinMedicalData;

@@ -6,7 +6,7 @@ import org.json.JSONObject;
 
 public class PatientWarfarinMedicalData implements PatientMedicalData {
 
-        private String gender,procedure;
+        private String gender,procedure,drug,patientID;
         private int age;
         private float oldINRValue, newINRValue;
         private float oldDose;
@@ -18,10 +18,20 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
             this.oldINRValue = builder.oldINRValue;
             this.newINRValue = builder.newINRValue;
             this.oldDose = builder.oldDose;
+            this.drug = builder.drug;
+            this.patientID = builder.patientID;
         }
 
     public String getGender() {
         return gender;
+    }
+
+    public String getPatientID() {
+        return patientID;
+    }
+
+    public String getDrug() {
+        return drug;
     }
 
     public String getProcedure() {
@@ -45,7 +55,7 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
     }
 
     public static class Builder{
-            private String gender,procedure;
+            private String gender,procedure,drug,patientID;
             private int age;
             private float oldINRValue, newINRValue;
             private float oldDose;
@@ -61,6 +71,11 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
                 return this;
             }
 
+            public Builder setPatientID(String patientID){
+                this.patientID = patientID;
+                return this;
+            }
+
             public Builder setAge(int age){
                 this.age = age;
                 return this;
@@ -68,6 +83,10 @@ public class PatientWarfarinMedicalData implements PatientMedicalData {
 
             public Builder setProcedure(String procedure){
                 this.procedure = procedure;
+                return this;
+            }
+            public Builder setDrug(String drug){
+                this.drug = drug;
                 return this;
             }
 
