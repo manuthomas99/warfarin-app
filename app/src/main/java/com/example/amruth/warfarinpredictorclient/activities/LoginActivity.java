@@ -84,8 +84,36 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
+    @Override
     public void onBackPressed() {
         //do nothing
+    }
+
+    public void disclaimerAlert(final Intent intent){
+
+
+        String disclaimerText = "This app is designed to be used only in conjunction with the physician prescription and medical advice you receive and should not be used as a method of self-prescribing medication. The information generated is not medical advice or prescription and the developers of this App have no medico-legal liability in whatever consequences related to its use.  By using this App you are agreeing to our terms and conditions, and our disclaimer of its use.";
+        new AlertDialog.Builder(this)
+                .setTitle("Disclaimer")
+                .setMessage(disclaimerText)
+                .setNegativeButton("Reject", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        loadLay.setVisibility(View.GONE);
+                    }
+                })
+                .setPositiveButton("Accept", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        startActivity(intent);
+                    }
+                }).setOnCancelListener(new DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialogInterface) {
+                loadLay.setVisibility(View.GONE);
+            }
+        })
+                .show();
     }
 
     public void requestLogin(View view) {
@@ -128,7 +156,11 @@ public class LoginActivity extends AppCompatActivity {
                 Intent intent = new Intent(getBaseContext(),MainActivity.class);
 
                 intent.putExtra("user",getUserNameFromUI());
-                startActivity(intent);
+
+                //Displaying Disclaimer before login in
+                disclaimerAlert(intent);
+
+
             }
         }, new Response.ErrorListener() {
             @Override

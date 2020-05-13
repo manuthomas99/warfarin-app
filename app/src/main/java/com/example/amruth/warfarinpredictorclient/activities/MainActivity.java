@@ -261,8 +261,29 @@ public class MainActivity extends AppCompatActivity {
 
 
         if(flag==0) {
+            //nextTest
+            String nextTest = "";
+            if(2.4<oldINRValue && oldINRValue<3.6 && 2.4<newINRValue && newINRValue<3.6){
+                nextTest = "Test INR at 2-3 weeks";
+            }
+            else{
+                nextTest = "Test INR between 4-7 days";
+            }
+
+            final AlertDialog.Builder nextTestAlert = new AlertDialog.Builder(this)
+                    .setTitle(nextTest)
+                    .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialogInterface, int i) {
+                            predictDosage(view);
+                        }
+                    });
+
+
+            //confirmation
+
             new AlertDialog.Builder(this)
-                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    //.setIcon(android.R.drawable.ic_dialog_alert)
                     .setTitle("Confirm Values")
                     .setMessage(
                             "Patient ID : " + id + "\n" +
@@ -276,16 +297,20 @@ public class MainActivity extends AppCompatActivity {
                     .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            predictDosage(view);
+                            //loadMain.setVisibility(View.VISIBLE);
+                            nextTestAlert.show();
                         }
                     })
                     .setNegativeButton("Change", null)
                     .show();
+
+
         }
     }
 
 
     public void predictDosage(View view) {
+
 
         boolean netcheck=isNetworkConnected();
         Log.i(getLogAppender(),"Net has been checked");
@@ -479,10 +504,10 @@ public class MainActivity extends AppCompatActivity {
                 for(int i=0;i<dosageString.length;i++){
                     int dos;
                     dos = Integer.parseInt(dosageString[i]);
-                    if (dos < 1 || dos > 20 || dosageString.length<1||dosageString.length>4) {
+                    if (dos < 1 || dos > 20 || dosageString.length<1||dosageString.length>7) {
                         //Toast meetDocToast = Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG);
                         //meetDocToast.show();
-                        alertMessage = "Please Enter Up To 4 Valid Dosage Values";
+                        alertMessage = "Please Enter Up To 7 Valid Dosage Values";
                         flag = 1;
                         break;
                     }
@@ -506,13 +531,13 @@ public class MainActivity extends AppCompatActivity {
                 flag =1;
                 Log.i(logAppender, e.toString());
                 //Toast.makeText(this, "Enter Valid Dosage Values", Toast.LENGTH_LONG).show();
-                alertMessage = "Please Enter Up To 4 Valid Dosage Values";
+                alertMessage = "Please Enter Up To 7 Valid Dosage Values";
             }
         }
         else{
             flag=1;
             Log.i(logAppender, "Old Dosage value is null");
-            alertMessage = "Please Enter Up To 4 Previous Dosage Values";
+            alertMessage = "Please Enter Up To 7 Previous Dosage Values";
         }
 
 
@@ -626,15 +651,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if(flag==0) {
-            if (oldINRValue < 1.7 || oldINRValue > 5.5 || newINRValue < 2 || newINRValue > 4) {
-                //Toast meetDocToast = Toast.makeText(this,"Contact Your Physician",Toast.LENGTH_LONG );
-                //meetDocToast.setDuration(10);
-                //meetDocToast.show();
-                //Intent i=new Intent(MainActivity.this,MainActivity.class);
-                //finish();
-                //overridePendingTransition(0,0);
-                //startActivity(i);
-                //overridePendingTransition(0,0);
+            if (newINRValue < 2 || newINRValue > 4) {
                 flag = 1;
                 alertMessage = "Contact Your Physician";
                 new AlertDialog.Builder(this)
@@ -644,17 +661,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        /*
-
-        if (flag1)
-            ageToast.show();
-        if (flag2)
-            oldinrToast.show();
-        if (flag3)
-            newinrToast.show();
-        if(flag4)
-            olddosageToast.show();
-        */
 
 
 /*
@@ -766,8 +772,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
 
-       // Spinner genderInput = (Spinner)findViewById(R.id.patient_gender);
-       // String gender = genderInput.getItemAtPosition(genderInput.getSelectedItemPosition()).toString();
 
         Spinner procedureInput = (Spinner)findViewById(R.id.patient_procedure);
         String procedureType = procedureInput.getItemAtPosition(procedureInput.getSelectedItemPosition()).toString();
